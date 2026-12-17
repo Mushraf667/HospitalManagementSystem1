@@ -11,7 +11,7 @@ public class PatientController {
  public PatientController(PatientRepository repository) { this.repository=repository; }
  @PostMapping public Patient create(@RequestBody Patient value) { return repository.save(value); }
  @GetMapping public List<Patient> all() { return repository.findAll(); }
- @GetMapping("/<built-in function id>") public Patient get(@PathVariable Long id) { return repository.findById(id).orElseThrow(); }
- @PutMapping("/<built-in function id>") public Patient update(@PathVariable Long id,@RequestBody Patient value) { value.patientId=id; return repository.save(value); }
- @DeleteMapping("/<built-in function id>") public void delete(@PathVariable Long id) { repository.deleteById(id); }
+ @GetMapping("/{id}") public Patient get(@PathVariable Long id) { return repository.findById(id).orElseThrow(); }
+ @PutMapping("/{id}") public Patient update(@PathVariable Long id,@RequestBody Patient value) { value.patientId=id; return repository.save(value); }
+ @DeleteMapping("/{id}") public void delete(@PathVariable Long id) { repository.deleteById(id); }
 }

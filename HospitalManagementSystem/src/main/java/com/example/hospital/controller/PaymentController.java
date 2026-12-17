@@ -11,7 +11,7 @@ public class PaymentController {
  public PaymentController(PaymentRepository repository) { this.repository=repository; }
  @PostMapping public Payment create(@RequestBody Payment value) { return repository.save(value); }
  @GetMapping public List<Payment> all() { return repository.findAll(); }
- @GetMapping("/<built-in function id>") public Payment get(@PathVariable Long id) { return repository.findById(id).orElseThrow(); }
- @PutMapping("/<built-in function id>") public Payment update(@PathVariable Long id,@RequestBody Payment value) { value.paymentId=id; return repository.save(value); }
- @DeleteMapping("/<built-in function id>") public void delete(@PathVariable Long id) { repository.deleteById(id); }
+ @GetMapping("/{id}") public Payment get(@PathVariable Long id) { return repository.findById(id).orElseThrow(); }
+ @PutMapping("/{id}") public Payment update(@PathVariable Long id,@RequestBody Payment value) { value.paymentId=id; return repository.save(value); }
+ @DeleteMapping("/{id}") public void delete(@PathVariable Long id) { repository.deleteById(id); }
 }
